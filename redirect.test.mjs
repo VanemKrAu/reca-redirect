@@ -76,6 +76,8 @@ test('deep links and homepage share the same behavior, local assets, and direct 
   assert.match(html, /<p class="migration-warning">/);
   assert.ok(html.includes('href="' + target + '"'));
   assert.ok(html.includes('href="/reca-redirect/"'));
+  assert.match(html, /redirect\.css\?v=[a-f0-9]{10}/);
+  assert.match(read('redirect.css'), /U\+3001/);
   assert.equal(read('redirect.css').match(/https:\/\/fonts\.gstatic\.cn\//g)?.length, 2);
   assert.equal(read('redirect.css').match(/font-display: swap/g)?.length, 2);
   assert.ok(readFileSync(new URL('reca-hero.webp', import.meta.url)).length < 250000);
