@@ -73,6 +73,7 @@ test('copy uses the canonical URL and reports an accessible fallback on rejectio
 test('deep links and homepage share the same behavior, local assets, and direct CDN fonts', () => {
   const html = read('index.html');
   assert.equal(read('404.html'), html);
+  assert.match(html, /<p class="migration-warning">/);
   assert.ok(html.includes('href="' + target + '"'));
   assert.ok(html.includes('href="/reca-redirect/"'));
   assert.equal(read('redirect.css').match(/https:\/\/fonts\.gstatic\.cn\//g)?.length, 2);
