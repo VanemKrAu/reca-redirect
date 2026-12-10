@@ -1,595 +1,64 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex, nofollow" />
-    <meta name="referrer" content="no-referrer" />
-    <title>RECA 瑞卡情报站 — 站点已迁移</title>
-    <link
-      rel="icon"
-      type="image/png"
-      href="https://i0.hdslb.com/bfs/openplatform/3a7598dd0d750ec92bccdcc945c1aba1a9a6d4eb.png"
-    />
-    <style>
-      :root {
-        --bg-void: #0b1120;
-        --surface-panel: rgba(11, 14, 20, 0.94);
-        --surface-inset: rgba(15, 23, 42, 0.76);
-        --accent-red: #ff3b5c;
-        --accent-red-deep: #e11d48;
-        --accent-cyan: #00f0ff;
-        --accent-blue: #3b82f6;
-        --text-primary: #f1f5f9;
-        --text-secondary: #cbd5e1;
-        --border-subtle: rgba(148, 163, 184, 0.2);
-      }
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>瑞卡情报站 · 入口已迁移</title>
+  <base id="site-root" href="/reca-redirect/">
+  <script>
+    document.getElementById('site-root').setAttribute('href',
+      location.protocol === 'file:' ? './' :
+      location.pathname.startsWith('/reca-redirect/') ? '/reca-redirect/' : '/');
+  </script>
+  <link rel="icon" href="128x128.png" type="image/png">
+  <link rel="stylesheet" href="redirect.css">
+  <script src="redirect.js" defer></script>
+</head>
+<body>
+  <div class="frame">
+    <header class="masthead">
+      <div class="brand">
+        <img src="128x128.png" width="40" height="40" alt="">
+        <div><strong>瑞卡情报站</strong><span>For AceRacer</span></div>
+      </div>
+      <span class="masthead-note">迁移通知</span>
+    </header>
 
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
-
-      html,
-      body {
-        margin: 0;
-        padding: 0;
-        min-height: 100%;
-        background-color: var(--bg-void);
-        color: var(--text-primary);
-        font-family:
-          'Barlow Condensed',
-          'Noto Sans SC',
-          system-ui,
-          -apple-system,
-          BlinkMacSystemFont,
-          'PingFang SC',
-          'Microsoft YaHei',
-          sans-serif;
-        -webkit-font-smoothing: antialiased;
-      }
-
-      body {
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 100dvh;
-        padding: clamp(16px, 4vw, 36px);
-        overflow-x: hidden;
-      }
-
-      /* 碳纤维斜纹 + 青色网格背景 */
-      body::before {
-        content: '';
-        position: fixed;
-        inset: 0;
-        z-index: -2;
-        pointer-events: none;
-        background-image:
-          repeating-linear-gradient(
-            45deg,
-            rgba(255, 255, 255, 0.015) 0px,
-            rgba(255, 255, 255, 0.015) 1px,
-            transparent 1px,
-            transparent 6px
-          ),
-          linear-gradient(rgba(0, 240, 255, 0.035) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(0, 240, 255, 0.035) 1px, transparent 1px),
-          radial-gradient(circle at center, transparent 22%, #0b1120 130%);
-        background-size:
-          6px 6px,
-          40px 40px,
-          40px 40px,
-          100% 100%;
-      }
-
-      /* 红蓝双色氛围光晕，呼应原版 Logo 配色 */
-      body::after {
-        content: '';
-        position: fixed;
-        inset: -30%;
-        z-index: -1;
-        pointer-events: none;
-        background:
-          radial-gradient(circle at 28% 30%, rgba(255, 59, 92, 0.1), transparent 44%),
-          radial-gradient(circle at 74% 72%, rgba(0, 240, 255, 0.075), transparent 44%);
-      }
-
-      .stage {
-        width: 100%;
-        min-width: 0;
-        max-width: 560px;
-      }
-
-      .hud-card {
-        position: relative;
-        width: 100%;
-        min-width: 0;
-        background: var(--surface-panel);
-        border: 1px solid rgba(255, 59, 92, 0.34);
-        border-radius: 16px;
-        box-shadow:
-          0 26px 60px -22px rgba(0, 0, 0, 0.85),
-          0 16px 42px -24px rgba(255, 59, 92, 0.25),
-          0 12px 36px -24px rgba(0, 240, 255, 0.2),
-          inset 0 1px 0 rgba(255, 255, 255, 0.06);
-        backdrop-filter: blur(14px);
-        overflow: hidden;
-      }
-
-      /* 顶部纯红提示边条 */
-      .hud-card::before {
-        content: '';
-        display: block;
-        height: 4px;
-        width: 100%;
-        background: var(--accent-red);
-      }
-
-      .hud-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 14px;
-        padding: 22px 26px 18px;
-        border-bottom: 1px solid var(--border-subtle);
-      }
-
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-      }
-
-      .brand-logo {
-        flex-shrink: 0;
-        width: 56px;
-        height: 56px;
-        border-radius: 12px;
-        object-fit: cover;
-        border: 1px solid rgba(255, 255, 255, 0.16);
-        box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.8);
-      }
-
-      .brand-title {
-        margin: 0;
-        font-size: 1.25rem;
-        font-weight: 800;
-        letter-spacing: 0.02em;
-        color: #ffffff;
-        line-height: 1.25;
-      }
-
-      .brand-sub {
-        margin: 3px 0 0;
-        font-size: 0.9rem;
-        color: var(--text-secondary);
-      }
-
-      .status-pill {
-        flex-shrink: 0;
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        padding: 6px 13px;
-        border-radius: 999px;
-        font-size: 0.875rem;
-        font-weight: 700;
-        color: #ff8095;
-        background: rgba(255, 59, 92, 0.16);
-        border: 1px solid rgba(255, 59, 92, 0.5);
-        white-space: nowrap;
-      }
-
-      .status-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--accent-red);
-        box-shadow: 0 0 10px var(--accent-red);
-      }
-
-      .hud-body {
-        padding: 26px;
-      }
-
-      .headline {
-        margin: 0 0 12px;
-        font-size: clamp(1.625rem, 4vw, 2rem);
-        font-weight: 800;
-        line-height: 1.25;
-        color: #ffffff;
-      }
-
-      .headline-accent {
-        color: var(--accent-red);
-      }
-
-      .lead {
-        margin: 0 0 22px;
-        font-size: 1.05rem;
-        line-height: 1.65;
-        color: var(--text-secondary);
-      }
-
-      .lead strong {
-        color: #ffffff;
-        font-weight: 700;
-      }
-
-      .redirect-box {
-        background: var(--surface-inset);
-        border: 1px solid rgba(0, 240, 255, 0.22);
-        border-radius: 12px;
-        padding: 15px 18px;
-        margin-bottom: 22px;
-      }
-
-      .redirect-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        margin-bottom: 10px;
-      }
-
-      .redirect-text {
-        font-size: 1rem;
-        font-weight: 600;
-        color: var(--text-primary);
-      }
-
-      .countdown-num {
-        display: inline-block;
-        min-width: 1.3em;
-        text-align: center;
-        font-variant-numeric: tabular-nums;
-        font-size: 1.15em;
-        font-weight: 800;
-        color: var(--accent-red);
-      }
-
-      .pause-btn {
-        appearance: none;
-        background: rgba(255, 255, 255, 0.06);
-        border: 1px solid rgba(148, 163, 184, 0.35);
-        border-radius: 8px;
-        padding: 6px 13px;
-        color: var(--text-primary);
-        font: inherit;
-        font-size: 0.9rem;
-        font-weight: 600;
-        cursor: pointer;
-        transition: border-color 0.16s ease, background-color 0.16s ease;
-      }
-
-      .pause-btn:hover {
-        border-color: var(--accent-cyan);
-        background: rgba(0, 240, 255, 0.1);
-      }
-
-      .progress-track {
-        height: 5px;
-        width: 100%;
-        border-radius: 999px;
-        background: rgba(148, 163, 184, 0.18);
-        overflow: hidden;
-      }
-
-      .progress-fill {
-        height: 100%;
-        width: 100%;
-        border-radius: 999px;
-        background: var(--accent-red);
-        transform-origin: left center;
-        transition: transform 0.25s linear;
-      }
-
-      .actions {
-        display: grid;
-        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-        gap: 12px;
-      }
-
-      .btn-primary {
-        width: 100%;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 50px;
-        padding: 12px 22px;
-        border-radius: 10px;
-        border: 1px solid rgba(255, 118, 141, 0.78);
-        background: linear-gradient(135deg, #ef4444, #be123c);
-        color: #ffffff;
-        font: inherit;
-        font-size: 1.0625rem;
-        font-weight: 800;
-        text-decoration: none;
-        cursor: pointer;
-        box-shadow: 0 12px 28px -10px rgba(239, 68, 68, 0.65);
-        transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
-      }
-
-      .btn-primary:hover {
-        transform: translateY(-1px);
-        filter: brightness(1.06);
-        box-shadow: 0 16px 34px -10px rgba(255, 59, 92, 0.8);
-      }
-
-      .btn-secondary {
-        width: 100%;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 50px;
-        padding: 12px 20px;
-        border-radius: 10px;
-        border: 1px solid rgba(0, 240, 255, 0.45);
-        background: rgba(0, 240, 255, 0.08);
-        color: var(--accent-cyan);
-        font: inherit;
-        font-size: 1rem;
-        font-weight: 700;
-        cursor: pointer;
-        transition: border-color 0.16s ease, background-color 0.16s ease;
-      }
-
-      .btn-secondary:hover {
-        border-color: var(--accent-cyan);
-        background: rgba(0, 240, 255, 0.16);
-      }
-
-      .btn-primary:focus-visible,
-      .btn-secondary:focus-visible,
-      .pause-btn:focus-visible,
-      .target-link:focus-visible {
-        outline: 2px solid var(--accent-cyan);
-        outline-offset: 2px;
-      }
-
-      .hud-foot {
-        padding: 16px 26px 20px;
-        background: rgba(5, 7, 11, 0.58);
-        border-top: 1px solid var(--border-subtle);
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        font-size: 0.96rem;
-        color: var(--text-secondary);
-      }
-
-      .bookmark-tip {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-size: 1rem;
-        font-weight: 700;
-        color: #ff8095;
-      }
-
-      .bookmark-tip-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        flex-shrink: 0;
-        background: var(--accent-red);
-      }
-
-      .target-row {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 8px;
-      }
-
-      .target-link {
-        color: var(--accent-cyan);
-        text-decoration: none;
-        word-break: break-all;
-        font-weight: 700;
-      }
-
-      .target-link:hover {
-        text-decoration: underline;
-      }
-
-      @media (max-width: 540px) {
-        .hud-head {
-          flex-direction: column;
-          align-items: flex-start;
-          padding: 18px 18px 14px;
-        }
-        .hud-body {
-          padding: 20px 18px;
-        }
-        .hud-foot {
-          padding: 14px 18px 18px;
-        }
-        .redirect-row {
-          flex-wrap: wrap;
-        }
-        .actions {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .btn-primary,
-        .btn-secondary,
-        .pause-btn,
-        .progress-fill {
-          transition: none;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <main class="stage">
-      <section class="hud-card" aria-labelledby="redirect-heading">
-        <header class="hud-head">
-          <div class="brand">
-            <img
-              class="brand-logo"
-              src="https://i0.hdslb.com/bfs/openplatform/3a7598dd0d750ec92bccdcc945c1aba1a9a6d4eb.png"
-              referrerpolicy="no-referrer"
-              onerror="this.onerror=null;this.src='./128x128.png';"
-              alt="RECA 瑞卡情报站 Logo"
-            />
-            <div>
-              <p class="brand-title">RECA 瑞卡情报站</p>
-              <p class="brand-sub">王牌竞速资料与工具站</p>
-            </div>
-          </div>
-          <span class="status-pill">
-            <span class="status-dot" aria-hidden="true"></span>
-            旧网址已停用
-          </span>
-        </header>
-
-        <div class="hud-body">
-          <h1 id="redirect-heading" class="headline">
-            情报站已迁至 <span class="headline-accent">TapTap</span>
-          </h1>
-          <p class="lead">
-            当前旧网页已停止维护，<strong>车辆图鉴、技能解析与排行榜</strong>已全部转到 TapTap 官方工具页继续更新。
-          </p>
-
-          <div class="redirect-box" role="status" aria-live="polite">
-            <div class="redirect-row">
-              <span class="redirect-text" id="countdown-label">
-                <span class="countdown-num" id="countdown-sec">5</span> 秒后自动进入新版页面
-              </span>
-              <button type="button" class="pause-btn" id="toggle-auto-btn">暂停跳转</button>
-            </div>
-            <div class="progress-track" aria-hidden="true">
-              <div class="progress-fill" id="progress-fill"></div>
-            </div>
-          </div>
-
+    <main>
+      <section class="hero" aria-labelledby="heading">
+        <div class="hero-art" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="eyebrow">王牌竞速</p>
+          <h1 id="heading">情报站已迁至 <span>TapTap</span></h1>
+          <p class="lede">车辆图鉴、技能资料和排行榜，请到 TapTap 继续查看。</p>
           <div class="actions">
-            <a class="btn-primary" href="https://www.taptap.cn/tools/36615" rel="noopener">
-              立即前往新版网站
+            <a id="target-link" class="primary" href="https://www.taptap.cn/tools/36615">
+              进入 TapTap
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h9m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
             </a>
-            <button type="button" class="btn-secondary" id="copy-url-btn">复制新网址</button>
+            <button type="button" id="copy-url-btn" class="subtle" hidden>复制新地址</button>
           </div>
         </div>
-
-        <footer class="hud-foot">
-          <div class="bookmark-tip">
-            <span class="bookmark-tip-dot" aria-hidden="true"></span>
-            <span>请立即收藏新网址，方便下次直接打开</span>
+        <div class="ticker" id="ticker" hidden>
+          <div class="ticker-text">
+            <span class="ticker-label">自动跳转</span>
+            <span class="ticker-number" id="countdown-sec" aria-hidden="true">05</span>
+            <span id="countdown-label">秒后进入 TapTap</span>
           </div>
-          <div class="target-row">
-            <span>新地址：</span>
-            <a class="target-link" href="https://www.taptap.cn/tools/36615" rel="noopener">
-              https://www.taptap.cn/tools/36615
-            </a>
-          </div>
-        </footer>
+          <button type="button" class="pause" id="toggle-auto-btn" aria-pressed="false">暂停</button>
+          <div class="track" aria-hidden="true"><div id="progress-fill"></div></div>
+        </div>
       </section>
+      <footer class="address">
+        <span>新地址</span>
+        <a href="https://www.taptap.cn/tools/36615">taptap.cn/tools/36615</a>
+        <span class="sr-only" id="redirect-status" aria-live="polite"></span>
+      </footer>
     </main>
-
-    <script>
-      (function () {
-        var TARGET_URL = 'https://www.taptap.cn/tools/36615';
-        var TOTAL_SEC = 5;
-
-        var labelEl = document.getElementById('countdown-label');
-        var fillEl = document.getElementById('progress-fill');
-        var toggleBtn = document.getElementById('toggle-auto-btn');
-        var copyBtn = document.getElementById('copy-url-btn');
-
-        var params = new URLSearchParams(window.location.search);
-        var isLocalPreview = window.location.protocol === 'file:' || params.get('stay') === '1';
-
-        var remaining = TOTAL_SEC;
-        var paused = isLocalPreview;
-        var timerId = null;
-
-        function renderState() {
-          if (paused) {
-            labelEl.textContent = isLocalPreview ? '本地预览已暂停自动跳转' : '已暂停自动跳转';
-            toggleBtn.textContent = '继续倒计时';
-            fillEl.style.transform = 'scaleX(0)';
-            return;
-          }
-          labelEl.innerHTML =
-            '<span class="countdown-num" id="countdown-sec">' +
-            remaining +
-            '</span> 秒后自动进入新版页面';
-          toggleBtn.textContent = '暂停跳转';
-          fillEl.style.transform = 'scaleX(' + Math.max(0, remaining / TOTAL_SEC) + ')';
-        }
-
-        function stopTimer() {
-          if (timerId !== null) {
-            clearInterval(timerId);
-            timerId = null;
-          }
-        }
-
-        function startTimer() {
-          stopTimer();
-          if (paused) {
-            renderState();
-            return;
-          }
-          renderState();
-          timerId = setInterval(function () {
-            if (paused) return;
-            remaining -= 1;
-            if (remaining <= 0) {
-              stopTimer();
-              labelEl.textContent = '正在前往 TapTap…';
-              fillEl.style.transform = 'scaleX(0)';
-              window.location.replace(TARGET_URL);
-              return;
-            }
-            renderState();
-          }, 1000);
-        }
-
-        toggleBtn.addEventListener('click', function () {
-          if (paused) {
-            isLocalPreview = false;
-            paused = false;
-            remaining = TOTAL_SEC;
-            startTimer();
-          } else {
-            paused = true;
-            stopTimer();
-            renderState();
-          }
-        });
-
-        copyBtn.addEventListener('click', function () {
-          var resetText = function () {
-            setTimeout(function () {
-              copyBtn.textContent = '复制新网址';
-            }, 2200);
-          };
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(TARGET_URL).then(
-              function () {
-                copyBtn.textContent = '已复制';
-                resetText();
-              },
-              function () {
-                copyBtn.textContent = '请长按或选中下方链接复制';
-                resetText();
-              },
-            );
-          } else {
-            copyBtn.textContent = '请长按或选中下方链接复制';
-            resetText();
-          }
-        });
-
-        startTimer();
-      })();
-    </script>
-  </body>
+  </div>
+</body>
 </html>
